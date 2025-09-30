@@ -1,103 +1,186 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+
+type Product = {
+  id: string;
+  name: string;
+  price: number;
+  desc: string;
+  images: string[];
+};
+
+const PRODUCTS: Product[] = [
+  {
+    id: "p1",
+    name: "Relaxed Linen Shirt",
+    price: 69.99,
+    desc: "Lightweight linen shirt — breathable & stylish for summer days.",
+    images: [
+      "https://images.unsplash.com/photo-1520975917376-3a2d6d4e5a8a?w=1200&q=60",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=60",
+    ],
+  },
+  {
+    id: "p2",
+    name: "Tailored Blazer",
+    price: 149.99,
+    desc: "Smart tailored blazer with modern cut — pairs well with jeans or trousers.",
+    images: [
+      "https://images.unsplash.com/photo-1520975917376-3a2d6d4e5a8a?w=1200&q=60",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=60",
+    ],
+  },
+  {
+    id: "p3",
+    name: "Casual Knit Sweater",
+    price: 59.99,
+    desc: "Cozy knit sweater with soft fibers — perfect for cool evenings.",
+    images: [
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1200&q=60",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=60",
+    ],
+  },
+  {
+    id: "p4",
+    name: "Comfort Denim",
+    price: 89.5,
+    desc: "Classic denim with comfortable stretch and modern fit.",
+    images: [
+      "https://images.unsplash.com/photo-1530845649486-6b3f6b8b1f4f?w=1200&q=60",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=60",
+    ],
+  },
+  {
+    id: "p5",
+    name: "Minimal Sneakers",
+    price: 79.0,
+    desc: "Versatile sneakers with minimalist design, daily comfort.",
+    images: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=60",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=60",
+    ],
+  },
+  {
+    id: "p6",
+    name: "Classic Trench Coat",
+    price: 189.0,
+    desc: "Timeless trench coat with water-resistant finish.",
+    images: [
+      "https://images.unsplash.com/photo-1520975917376-3a2d6d4e5a8a?w=1200&q=60",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=1200&q=60",
+    ],
+  },
+];
+
+export default function InspiredStorePage() {
+  const [products] = useState<Product[]>(PRODUCTS);
+  const [selected, setSelected] = useState<Product | null>(null);
+  const [cart, setCart] = useState<Record<string, number>>({});
+
+  function openDetail(p: Product) {
+    setSelected(p);
+  }
+
+  function closeDetail() {
+    setSelected(null);
+  }
+
+  function addToCart(p: Product) {
+    setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
+    alert(`${p.name} added to cart`);
+  }
+
+  function cartCount() {
+    return Object.values(cart).reduce((s, v) => s + v, 0);
+  }
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main>
+      <div className="container">
+        {/* header */}
+        <header className="header">
+          <div className="brand">
+            <div className="logo">AA</div>
+            <div>
+              <div style={{ fontWeight: 800 }}>Ali Ahmad Fashion</div>
+              <div style={{ color: "var(--muted)", fontSize: 13 }}>Minimal • Modern • Timeless</div>
+            </div>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          <nav className="nav" aria-label="Main navigation">
+            <a href="#">New In</a>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Sale</a>
+            <a href="#">Contact</a>
+            <div style={{ marginLeft: 12, padding: "8px 12px", borderRadius: 8, background: "rgba(0,0,0,0.04)" }}>
+              Cart ({cartCount()})
+            </div>
+          </nav>
+        </header>
+
+        {/* hero */}
+        <section className="hero">
+          <div className="hero-left">
+            <div className="hero-title">New season — minimal essentials</div>
+            <div className="hero-sub">Handpicked styles focusing on fit, fabric, and timeless design. Free shipping over $100.</div>
+          </div>
+          <div className="hero-right" aria-hidden>
+            <img src="https://images.unsplash.com/photo-1520975917376-3a2d6d4e5a8a?w=1200&q=60" alt="hero" style={{ width: 420, height: 320, objectFit: "cover", borderRadius: 12 }} />
+          </div>
+        </section>
+
+        {/* products */}
+        <section>
+          <div className="products" role="list">
+            {products.map((p) => (
+              <article key={p.id} className="card" role="listitem">
+                <img src={p.images[0]} alt={p.name} className="card-img" />
+                <div className="card-body">
+                  <div className="product-name">{p.name}</div>
+                  <div className="product-desc">{p.desc}</div>
+                  <div className="product-row">
+                    <div className="price">${p.price.toFixed(2)}</div>
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <button className="btn btn-outline" onClick={() => openDetail(p)}>View</button>
+                      <button className="btn btn-shop" onClick={() => addToCart(p)}>Add</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="footer">© {new Date().getFullYear()} Ali Ahmad — Inspired store layout (not a copy)</footer>
+      </div>
+
+      {/* product modal */}
+      {selected && (
+        <div className="modal-backdrop" onClick={closeDetail}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-left">
+              <img src={selected.images[0]} alt={selected.name} style={{ width: "100%", borderRadius: 10, objectFit: "cover" }} />
+              <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                {selected.images.map((src, i) => (
+                  <img key={i} src={src} alt={`thumb-${i}`} style={{ width: 72, height: 54, objectFit: "cover", borderRadius: 8, cursor: "pointer" }} />
+                ))}
+              </div>
+            </div>
+            <div className="modal-right">
+              <h2 style={{ margin: 0 }}>{selected.name}</h2>
+              <div style={{ marginTop: 8, fontWeight: 800 }}>${selected.price.toFixed(2)}</div>
+              <p style={{ color: "var(--muted)", marginTop: 10 }}>{selected.desc}</p>
+
+              <div style={{ marginTop: 16 }}>
+                <button className="btn btn-shop" onClick={() => { addToCart(selected); closeDetail(); }}>Add to cart</button>
+                <button className="btn" style={{ marginLeft: 8 }} onClick={closeDetail}>Close</button>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      )}
+    </main>
   );
 }
